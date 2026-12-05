@@ -1,0 +1,26 @@
+# Build output
+/target/
+**/*.rs.bk
+
+# Files run.sh creates for local testing
+/void_escape.wasm
+/mq_js_bundle.js
+
+# Exported music previews
+*.wav
+*.mp3
+
+# Deployment archives
+*.zip
+
+# Local environment files
+.env
+.env.*
+
+# Editor and operating system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
