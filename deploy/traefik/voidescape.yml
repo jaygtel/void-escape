@@ -1,0 +1,19 @@
+# Traefik dynamic configuration (file provider) for Void Escape.
+# Copy this file into the directory your Traefik file provider watches.
+http:
+  routers:
+    voidescape:
+      rule: "Host(`voidescape.jaytelford.me`)"
+      entryPoints:
+        - websecure
+      service: voidescape
+      # Uses the TLS certificates already defined in your dynamic config
+      # (the Cloudflare origin certificate).
+      tls: {}
+
+  services:
+    voidescape:
+      loadBalancer:
+        servers:
+          # Container name and nginx port on the traefik_proxy network.
+          - url: "http://void-escape:8080"

@@ -1,0 +1,18 @@
+services:
+  void-escape:
+    build: .
+    image: void-escape:latest
+    container_name: void-escape
+    restart: unless-stopped
+    # No published ports: Traefik reaches the container over the traefik_proxy network.
+    networks:
+      - traefik_proxy
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+
+networks:
+  traefik_proxy:
+    external: true

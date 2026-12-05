@@ -1,0 +1,7 @@
+# Macroquad's audio library (quad-snd) calls functions that the browser page supplies
+# (audio_init, audio_play_buffer, ...) without declaring where they are imported from.
+# Rust 1.96 stopped passing --allow-undefined to the WebAssembly linker, so without this
+# the build fails with "undefined symbol: audio_...". The flag turns those functions
+# back into imports, which mq_js_bundle.js provides at runtime.
+[target.wasm32-unknown-unknown]
+rustflags = ["-C", "link-arg=--allow-undefined"]

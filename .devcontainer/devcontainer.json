@@ -1,0 +1,5 @@
+{
+  "name": "Void Escape",
+  "build": { "dockerfile": "Dockerfile" },
+  "appPort": [8000]
+}

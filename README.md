@@ -72,4 +72,16 @@ The `Dockerfile` builds the game to WebAssembly and serves it from an unprivileg
    ```
 
 To deploy a new version, run the same command again.
-# void-escape
+
+## License
+
+Copyright (C) 2026 Jay Telford.
+
+Void Escape is split into two parts:
+
+- **Code: GNU AGPL v3 only.** The game's code, including rendering, collision, robot behaviour, the music synthesiser, and the build and deployment files, is licensed under the GNU Affero General Public License, version 3 only (`AGPL-3.0-only`). See `LICENSE`. Anyone may use, study, change and share it. If they distribute it, or let people play a modified version over a network, they must make their source code available under the same licence.
+- **Artwork and music: all rights reserved.** The sprites, colour palettes and pixel font (`src/art.rs`) and the music, "Void Escape Theme" (`src/score.rs`), are not covered by the AGPL. That also covers how they look in the game and any recording of the music. No licence is granted. See `LICENSE-ASSETS.md`.
+
+To reuse the code, replace `src/art.rs` and `src/score.rs` with your own artwork and music.
+
+Third-party components keep their own licences: Macroquad, miniquad and their JavaScript loader (`mq_js_bundle.js`) are MIT/Apache-2.0.

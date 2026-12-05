@@ -1,0 +1,7 @@
+[
+  {
+    "label": "Run Void Escape",
+    "command": "bash run.sh",
+    "use_new_terminal": true
+  }
+]
